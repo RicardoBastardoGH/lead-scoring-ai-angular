@@ -14,7 +14,7 @@ This monorepo is structured into three specialized layers:
 | :----------- | :------------------- | :-------------------------------------------------- |
 | **AI**       | Python, Scikit-learn | Logistic Regression model and data preprocessing.   |
 | **Backend**  | FastAPI, Docker      | RESTful microservice with Pydantic data validation. |
-| **Frontend** | Angular, Tailwind    | Interactive dashboard for result visualization.     |
+| **Frontend** | Angular, primeNg     | Interactive dashboard for result visualization.     |
 
 ## 🚀 Quick Start
 
