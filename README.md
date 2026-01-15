@@ -16,13 +16,19 @@ This monorepo is structured into three specialized layers:
 | **Backend**  | FastAPI, Docker      | RESTful microservice with Pydantic data validation. |
 | **Frontend** | Angular, primeNg     | Interactive dashboard for result visualization.     |
 
-## 🚀 Quick Start
+## 🚀 Quick Start Guide
 
-### Backend (Model & API)
+### Backend (AI & API)
 
-```bash
-cd backend
-pip install -r requirements.txt
-python train.py        # Train the model
-uvicorn main:app       # Start the service
-```
+1. Navigate to the folder: `cd backend`
+2. Install dependencies: `pip install -r requirements.txt`
+3. Generate the model: `python train.py`
+4. Start service: `uvicorn main:app --reload`
+
+### Frontend (Angular)
+
+1. Navigate to the folder: `cd frontend`
+2. Install dependencies: `npm install`
+3. Start application: `ng serve`
+
+---
