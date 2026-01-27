@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+venv/
+*.py[cod]
+*$py.class
+.env
+*.pkl
+
+# Angular
+node_modules/
+dist/
+.angular/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

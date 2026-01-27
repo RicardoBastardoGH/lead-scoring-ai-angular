@@ -26,13 +26,25 @@ def predict(data: LeadInput):
     probability = model_pipeline.predict_proba(input_df)
     
     # Return the prediction result
-    return {
-        "is_lead": bool(prediction),
-        "score": round(float(probability), 4),
-        "recommendation": "Contactar inmediatamente" if probability > 0.7 else "Seguimiento estándar"
-    }
     # return {
-    #     "prediction": int(prediction[0]),
-    #     "probability_no": float(probability[0][0]),
-    #     "probability_yes": float(probability[0][1])
+    #     "is_lead": bool(prediction),
+    #     "score": round(float(probability), 4),
+    #     "recommendation": "Contactar inmediatamente" if probability > 0.7 else "Seguimiento estándar"
     # }
+    return {
+        "prediction": int(prediction[0]),
+        "probability_no": float(probability[0][0]),
+        "probability_yes": float(probability[0][1]),
+        "recommendation": "Contact Now" if probability[0][1] > 0.7 else "Standard Follow-up"
+    }
+
+
+# postman body example
+# {
+#     "age": 35,
+#     "job": "technician",
+#     "marital": "married",
+#     "education": "tertiary",
+#     "balance": 1500.50,
+#     "housing": "yes"
+# }
