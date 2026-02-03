@@ -2,11 +2,27 @@ from fastapi import FastAPI
 import joblib 
 import pandas as pd
 from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware # <--- Importante
+
+app = FastAPI()
+
+# Definir los orígenes permitidos (tu frontend de Angular)
+origins = [
+    "http://localhost:4200",
+    "http://127.0.0.1:4200",
+]
+# Configurar el middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,            # Permite tu frontend
+    allow_credentials=True,
+    allow_methods=["*"],              # Permite todos los métodos (GET, POST, etc.)
+    allow_headers=["*"],              # Permite todos los headers
+)
 
 # Load the trained model pipeline
 model_pipeline = joblib.load('bank_model_pipeline.pkl')
 
-app = FastAPI()
 
 class LeadInput(BaseModel):
     age: int

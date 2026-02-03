@@ -1,0 +1,133 @@
+<div class="container-fluid min-h-100">
+  <div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-12 col-sm-8 col-md-6 col-lg-4 col-xxl-3">
+      <h1 class="mb-4 text-center">Lead Scoring AI</h1>
+      <p class="text-muted mt-3 text-center">
+        Lead Scoring system using Logistic Regression, using a trained model, with UC Irvine Bank
+        Marketing dataset.
+      </p>
+
+      <p-card class="p-shadow-24">
+        <ng-template pTemplate="header">
+          <div class="px-4 pt-4 text-center">
+            <h5 class="fw-bold m-0">Prospect profile</h5>
+          </div>
+        </ng-template>
+
+        <form [formGroup]="leadForm" (ngSubmit)="onSubmit()" class="row g-3 p-2 p-fluid">
+          <div class="col-12">
+            <label class="form-label small fw-black text-secondary uppercase tracking-wider">
+              Age:
+            </label>
+            <!-- min heigth -->
+            <p-inputNumber
+              formControlName="age"
+              styleClass="w-100"
+              inputStyleClass="w-100"
+              [showButtons]="false"
+              inputId="age"
+            ></p-inputNumber>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label small fw-black text-secondary uppercase tracking-wider"
+              >Salary Balance (USD):</label
+            >
+            <p-inputNumber
+              formControlName="balance"
+              class="w-full"
+              inputStyleClass="w-100"
+              styleClass="w-100"
+              mode="currency"
+              currency="USD"
+              inputId="balance"
+            ></p-inputNumber>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label small fw-black text-secondary uppercase tracking-wider"
+              >Occupation:</label
+            >
+            <p-select
+              [options]="jobOptions"
+              formControlName="job"
+              placeholder="Seleccionar..."
+              inputStyleClass="w-100"
+              styleClass="w-100"
+            >
+            </p-select>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-black text-secondary uppercase tracking-wider"
+              >Education:</label
+            >
+            <p-select
+              [options]="educationLevels"
+              formControlName="education"
+              placeholder="Seleccionar..."
+              inputStyleClass="w-100"
+              styleClass="w-100"
+            >
+            </p-select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label small fw-black text-secondary uppercase tracking-wider"
+              >Marital status:</label
+            >
+            <p-select
+              [options]="maritalOptions"
+              formControlName="marital"
+              placeholder="Seleccionar..."
+              inputStyleClass="w-100"
+              styleClass="w-100"
+            >
+            </p-select>
+          </div>
+
+          <div class="col-12 pt-3 text-center">
+            <p-button
+              label="Analizar / Predecir"
+              icon="pi pi-bolt"
+              [loading]="loading"
+              styleClass="w-100 py-3 font-bold p-button-rounded"
+              type="submit"
+              severity="primary"
+            >
+            </p-button>
+          </div>
+        </form>
+      </p-card>
+    </div>
+
+    <p-dialog [(visible)]="visible" [modal]="true" [style]="{ width: '25rem' }">
+      <ng-template #header>
+        <div class="inline-flex items-center justify-center gap-2">
+          <h5 class="font-bold whitespace-nowrap">Lead Score Prediction</h5>
+        </div>
+      </ng-template>
+      <div class="text-center">
+        <p-knob [(ngModel)]="score" />
+        <h6 class="font-bold whitespace-nowrap mt-2">
+          {{ prediction.recommendation || 'Loading' }}
+        </h6>
+        <!-- message of action plan -->
+        @if (prediction.probability_yes > 0.5) {
+          <p class="text-muted mt-3">
+            With a probability of {{ score }}% of success, we recommend to
+            <b>proceed immediately</b> to make this prospect a lead.
+          </p>
+        } @else {
+          <p class="text-muted mt-3">
+            With a probability of {{ score }}% of success, we recommend to proceed in a standard
+            way.
+          </p>
+        }
+      </div>
+
+      <ng-template #footer>
+        <p-button label="Cancel" [outlined]="true" severity="secondary" (click)="visible = false" />
+      </ng-template>
+    </p-dialog>
+  </div>
+</div>
